@@ -1,0 +1,40 @@
+{
+  "name": "chromatic-playwright-bdd-visual-testing",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:unit": "vitest run",
+    "test:e2e": "cucumber-js",
+    "test:ci": "npm run test:unit && npm run test:e2e",
+    "playwright": "playwright test",
+    "chromatic": "npx chromatic --playwright"
+  },
+  "keywords": ["chromatic", "playwright", "cucumber", "bdd", "visual-testing"],
+  "author": "",
+  "license": "ISC",
+  "description": "POC for Chromatic + Playwright + Cucumber.js Visual Regression Testing",
+  "devDependencies": {
+    "@chromatic-com/playwright": "^0.12.8",
+    "@cucumber/cucumber": "^12.6.0",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.3.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.4",
+    "@vitest/ui": "^4.0.18",
+    "chromatic": "^15.2.0",
+    "fast-check": "^4.5.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.13.1"
+  }
+}
