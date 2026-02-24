@@ -68,36 +68,6 @@ When('user submits the product form', async function() {
   console.log('[Step] Submitted product form');
 });
 
-When('user updates product details', { timeout: 10000 }, async function() {
-  if (!this.page) {
-    throw new Error('Page is not initialized');
-  }
-  
-  try {
-    // Wait for the form to be ready
-    await this.page.waitForSelector('#name', { state: 'visible', timeout: 8000 });
-    
-    // Clear existing values and fill new ones
-    await this.page.fill('#name', 'Updated Product Name');
-    await this.page.fill('#price', '79.99');
-    console.log('[Step] Updated product details');
-  } catch (error) {
-    console.error('[Step] Failed to update product details:', error);
-    // Take a screenshot for debugging
-    await this.page.screenshot({ path: 'reports/snapshots/error-update-details.png' });
-    throw error;
-  }
-});
-
-When('user submits the update form', async function() {
-  if (!this.page) {
-    throw new Error('Page is not initialized');
-  }
-  
-  await this.page.click('button[type="submit"]');
-  console.log('[Step] Submitted update form');
-});
-
 Then('user should be redirected to the product listing page', async function() {
   if (!this.page) {
     throw new Error('Page is not initialized');

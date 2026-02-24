@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ProductProvider } from '../context/ProductContext';
-import EditProductPage from './EditProductPage';
+import { EditProductPage } from './EditProductPage';
 
 const meta = {
   title: 'Pages/EditProductPage',
