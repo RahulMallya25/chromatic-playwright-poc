@@ -1,4 +1,4 @@
-name: Visual Regression Tests
+name: Visual Regression Tests with Chromatic
 
 on:
   push:
@@ -7,14 +7,43 @@ on:
     branches: [main, develop]
 
 jobs:
-  test:
+  chromatic:
     runs-on: ubuntu-latest
     
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
         with:
-          fetch-depth: 0
+          fetch-depth: 0  # Required for Chromatic to track changes
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Build Storybook
+        run: npm run build-storybook
+      
+      - name: Publish to Chromatic Cloud
+        uses: chromaui/action@v1
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          buildScriptName: build-storybook
+          exitZeroOnChanges: true
+          exitOnceUploaded: true
+          onlyChanged: true  # Only test changed stories for faster builds
+      
+  e2e-tests:
+    runs-on: ubuntu-latest
+    needs: chromatic  # Run after Chromatic to ensure baselines exist
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
       
       - name: Setup Node.js
         uses: actions/setup-node@v3
@@ -31,15 +60,10 @@ jobs:
       - name: Build application
         run: npm run build
       
-      - name: Run E2E tests with Chromatic
+      - name: Run E2E tests with Chromatic integration
         run: npm run test:e2e
         env:
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
-      
-      - name: Upload snapshots to Chromatic
-        if: always()
-        run: npx chromatic --playwright -t=${{ secrets.CHROMATIC_PROJECT_TOKEN }} --exit-zero-on-changes
-        continue-on-error: true
       
       - name: Upload test results
         if: always()
@@ -51,3 +75,4 @@ jobs:
             test-results/
             playwright-report/
           retention-days: 30
+

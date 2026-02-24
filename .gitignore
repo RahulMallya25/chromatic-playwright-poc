@@ -4,6 +4,7 @@ node_modules/
 # Build outputs
 dist/
 build/
+storybook-static/
 
 # Environment variables
 .env
@@ -14,6 +15,10 @@ test-results/
 playwright-report/
 reports/
 coverage/
+
+# Storybook
+.storybook-out/
+storybook-static/
 
 # IDE
 .vscode/

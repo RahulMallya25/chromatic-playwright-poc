@@ -1,39 +1,140 @@
 # Chromatic + Playwright + Cucumber.js Visual Regression Testing POC
 
-A proof-of-concept demonstrating visual regression testing using Chromatic's cloud-based snapshot comparison integrated with Playwright E2E tests written in BDD style using Cucumber.js.
+A proof-of-concept demonstrating **cloud-based visual regression testing** using Chromatic with Storybook, integrated with Playwright E2E tests written in BDD style using Cucumber.js.
 
-## Overview
+## 🎯 Overview
 
 This project showcases:
 - **React Product Management App** - Simple CRUD application built with Vite, React, and TypeScript
+- **Storybook Component Library** - Interactive component documentation and testing
+- **Chromatic Cloud Integration** - Cloud-based baseline storage and visual comparison
 - **BDD Test Framework** - Cucumber.js with Gherkin syntax for readable test scenarios
-- **Visual Testing** - Chromatic cloud integration for baseline/actual/diff comparison
 - **Browser Automation** - Playwright for E2E testing with Chrome browser
+- **CI/CD Pipeline** - GitHub Actions with automated visual regression checks
 
-## Architecture
+## 🏗️ Architecture
 
 ```
-Test Execution Flow:
-  Cucumber.js (BDD) → Playwright (Browser) → Chromatic SDK → Chromatic Cloud
-                                                                    ↓
-                                                          Baseline Comparison
-                                                                    ↓
-                                                            Visual Diff Report
+┌─────────────────────────────────────────────────────────────────┐
+│                    VISUAL TESTING ARCHITECTURE                   │
+└─────────────────────────────────────────────────────────────────┘
+
+Development Flow:
+  React Components → Storybook Stories → Chromatic CLI
+                                              ↓
+                                    Upload to Cloud
+                                              ↓
+                                    Chromatic Cloud
+                                    ├─ Render stories
+                                    ├─ Capture snapshots
+                                    ├─ Compare with baselines
+                                    └─ Generate visual diffs
+                                              ↓
+                                    Chromatic Dashboard
+                                    ├─ Review changes
+                                    ├─ Approve/reject
+                                    └─ Update baselines
+
+E2E Testing Flow:
+  Cucumber.js (BDD) → Playwright (Browser) → Chromatic SDK
+                                                    ↓
+                                          Upload to Cloud
+                                                    ↓
+                                          Baseline Comparison
+                                                    ↓
+                                          Visual Diff Report
 ```
 
-## Prerequisites
+## ✨ Key Features
+
+### Cloud-Based Baseline Storage
+- ✅ Baselines stored securely in Chromatic Cloud (not in git)
+- ✅ Automatic baseline management
+- ✅ Branch-specific baselines
+- ✅ Historical snapshot tracking
+
+### Visual Regression Testing
+- ✅ Pixel-perfect comparison
+- ✅ Automatic diff highlighting
+- ✅ Side-by-side comparison UI
+- ✅ Threshold configuration
+
+### Team Collaboration
+- ✅ Review visual changes in PR
+- ✅ Assign reviewers
+- ✅ Comment on snapshots
+- ✅ Approval workflow
+
+### CI/CD Integration
+- ✅ GitHub Actions workflow
+- ✅ Automatic PR checks
+- ✅ Build status reporting
+- ✅ Merge protection
+
+## 📋 Prerequisites
 
 - **Node.js** 18+ 
 - **Chrome browser** (required by Chromatic)
-- **Git** (for Chromatic baseline tracking)
+- **Git** (for version control)
 - **Chromatic account** - Sign up at [chromatic.com](https://www.chromatic.com/)
+- **GitHub account** (for CI/CD integration)
 
-## Installation
+## 🚀 Quick Start
+
+### 1. Clone and Install
+
+```bash
+git clone https://github.com/RahulMallya25/chromatic-playwright-poc.git
+cd chromatic-playwright-poc
+npm install
+```
+
+### 2. Set Up Chromatic Cloud
+
+**Follow the detailed guide:** [CHROMATIC_CLOUD_SETUP.md](./CHROMATIC_CLOUD_SETUP.md)
+
+Quick steps:
+```bash
+# 1. Create account at https://www.chromatic.com/
+# 2. Create a project
+# 3. Get your project token
+# 4. Configure locally
+cp .env.example .env
+# Edit .env and add: CHROMATIC_PROJECT_TOKEN=your_token_here
+```
+
+### 3. Run Storybook Locally
+
+```bash
+npm run storybook
+```
+Opens http://localhost:6006 - preview your component stories
+
+### 4. Upload to Chromatic Cloud
+
+```bash
+npm run chromatic
+```
+
+This will:
+- Build Storybook
+- Upload to Chromatic Cloud
+- Capture snapshots
+- Create baselines (first run)
+- Return build URL
+
+### 5. Run E2E Tests
+
+```bash
+npm run test:e2e
+```
+
+## 📦 Installation (Detailed)
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
-   cd chromatic-playwright-bdd-visual-testing
+   git clone https://github.com/RahulMallya25/chromatic-playwright-poc.git
+   cd chromatic-playwright-poc
    ```
 
 2. **Install dependencies**
@@ -48,6 +149,28 @@ Test Execution Flow:
 
 4. **Configure Chromatic**
    - Sign up at [chromatic.com](https://www.chromatic.com/)
+   - Create a new project
+   - Get your project token
+   - Create `.env` file:
+     ```bash
+     cp .env.example .env
+     ```
+   - Add your token to `.env`:
+     ```env
+     CHROMATIC_PROJECT_TOKEN=chpt_your_token_here
+     ```
+
+5. **Verify Setup**
+   ```bash
+   # Test Storybook
+   npm run storybook
+   
+   # Test Chromatic upload
+   npm run chromatic
+   
+   # Test E2E
+   npm run test:e2e
+   ```
    - Create a new project
    - Copy your project token
    - Create `.env` file:

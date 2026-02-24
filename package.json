@@ -10,9 +10,17 @@
     "test:e2e": "cucumber-js",
     "test:ci": "npm run test:unit && npm run test:e2e",
     "playwright": "playwright test",
-    "chromatic": "npx chromatic --playwright"
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "chromatic": "chromatic --exit-zero-on-changes"
   },
-  "keywords": ["chromatic", "playwright", "cucumber", "bdd", "visual-testing"],
+  "keywords": [
+    "chromatic",
+    "playwright",
+    "cucumber",
+    "bdd",
+    "visual-testing"
+  ],
   "author": "",
   "license": "ISC",
   "description": "POC for Chromatic + Playwright + Cucumber.js Visual Regression Testing",
@@ -20,6 +28,10 @@
     "@chromatic-com/playwright": "^0.12.8",
     "@cucumber/cucumber": "^12.6.0",
     "@playwright/test": "^1.58.2",
+    "@storybook/addon-essentials": "^8.6.14",
+    "@storybook/react": "^8.6.17",
+    "@storybook/react-vite": "^8.6.17",
+    "@storybook/testing-library": "^0.2.2",
     "@types/node": "^25.3.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -27,6 +39,7 @@
     "@vitest/ui": "^4.0.18",
     "chromatic": "^15.2.0",
     "fast-check": "^4.5.3",
+    "storybook": "^8.6.17",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
