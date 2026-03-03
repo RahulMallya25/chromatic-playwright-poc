@@ -8,7 +8,7 @@ export function ListProductsPage() {
   return (
     <div style={{ padding: '20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h1>Product List</h1>
+        <h1 style={{ color: 'red' }}>Product List</h1>
         <Link to="/products/add">
           <button style={{ padding: '10px 20px' }}>Add New Product</button>
         </Link>
