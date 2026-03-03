@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BrowserRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router-dom';
 import { ProductProvider } from '../context/ProductContext';
 import { AddProductPage } from './AddProductPage';
 
@@ -8,11 +8,11 @@ const meta = {
   component: AddProductPage,
   decorators: [
     (Story) => (
-      <BrowserRouter>
+      <MemoryRouter initialEntries={['/products/add']}>
         <ProductProvider>
           <Story />
         </ProductProvider>
-      </BrowserRouter>
+      </MemoryRouter>
     ),
   ],
   parameters: {

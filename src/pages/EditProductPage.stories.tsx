@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ProductProvider } from '../context/ProductContext';
 import { EditProductPage } from './EditProductPage';
 
@@ -16,13 +16,13 @@ const meta = {
       }
       
       return (
-        <BrowserRouter>
+        <MemoryRouter initialEntries={['/products/edit/1']}>
           <ProductProvider>
             <Routes>
-              <Route path="*" element={<Story />} />
+              <Route path="/products/edit/:id" element={<Story />} />
             </Routes>
           </ProductProvider>
-        </BrowserRouter>
+        </MemoryRouter>
       );
     },
   ],
@@ -38,28 +38,17 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const WithLongDescription: Story = {
-  decorators: [
-    (Story) => {
-      const product = {
-        id: '1',
-        name: 'Professional Laptop',
-        price: 1999.99,
-        description: 'High-performance laptop with advanced features including 32GB RAM, 1TB SSD, dedicated graphics card, and premium build quality.',
-      };
-      
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('products', JSON.stringify([product]));
-      }
-      
-      return (
-        <BrowserRouter>
-          <ProductProvider>
-            <Routes>
-              <Route path="*" element={<Story />} />
-            </Routes>
-          </ProductProvider>
-        </BrowserRouter>
-      );
-    },
-  ],
+  play: async () => {
+    // Update localStorage with long description product
+    const product = {
+      id: '1',
+      name: 'Professional Laptop',
+      price: 1999.99,
+      description: 'High-performance laptop with advanced features including 32GB RAM, 1TB SSD, dedicated graphics card, and premium build quality.',
+    };
+    
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('products', JSON.stringify([product]));
+    }
+  },
 };
