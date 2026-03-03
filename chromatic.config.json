@@ -1,7 +1,6 @@
 {
   "projectId": "YOUR_PROJECT_ID",
   "exitZeroOnChanges": true,
-  "exitOnceUploaded": true,
   "autoAcceptChanges": false,
   "skip": false,
   "ignoreLastBuildOnBranch": "main"
